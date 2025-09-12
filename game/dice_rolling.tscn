@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3 uid="uid://dqcn2jwy72yh3"]
+
+[ext_resource type="Texture2D" uid="uid://byq8ll2yewesf" path="res://assets/dice_roll.png" id="1_j0xc5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wo2s7"]
+atlas = ExtResource("1_j0xc5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4s0r"]
+atlas = ExtResource("1_j0xc5")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7v63"]
+atlas = ExtResource("1_j0xc5")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uww6b"]
+atlas = ExtResource("1_j0xc5")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aicr4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wo2s7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4s0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7v63")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uww6b")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wo2s7"]
+radius = 6.0
+
+[node name="DiceRB" type="RigidBody2D" groups=["Roll"]]
+
+[node name="DiceRolling" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_aicr4")
+autoplay = "default"
+frame_progress = 0.891401
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_wo2s7")

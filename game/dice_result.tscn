@@ -1,0 +1,58 @@
+[gd_scene load_steps=9 format=3 uid="uid://cqarlp6duwj7o"]
+
+[ext_resource type="Texture2D" uid="uid://y4yghyagjfqn" path="res://assets/dice.png" id="1_gsuxv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aicr4"]
+atlas = ExtResource("1_gsuxv")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_evska"]
+atlas = ExtResource("1_gsuxv")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6redj"]
+atlas = ExtResource("1_gsuxv")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rim4k"]
+atlas = ExtResource("1_gsuxv")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cv8mq"]
+atlas = ExtResource("1_gsuxv")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_16l0c"]
+atlas = ExtResource("1_gsuxv")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_16l0c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aicr4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_evska")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6redj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rim4k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cv8mq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_16l0c")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="DiceResult" type="AnimatedSprite2D" groups=["Roll"]]
+sprite_frames = SubResource("SpriteFrames_16l0c")
+frame = 3
+frame_progress = 0.977598
