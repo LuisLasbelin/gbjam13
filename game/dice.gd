@@ -10,6 +10,7 @@ var last_roll : int = 0
 func roll(dice : int = 3):
 	if rolling: return
 	clear_dice()
+	print("Start rolling ", str(dice), " dice.")
 	rolling = true # Block rolling to avoid double rolls
 	var dice_array = []
 	last_roll = -1
@@ -18,13 +19,13 @@ func roll(dice : int = 3):
 		drs.position = Vector2(randi_range(0, 55), -16)
 		drs.linear_velocity = Vector2(randi_range(32,64), 0)
 		drs.gravity_scale = 0.25
-		get_parent().add_child(drs)
+		add_child(drs)
 		dice_array.append(drs)
 	get_tree().create_timer(2.25).timeout.connect(dice_result)
 
 
 func dice_result():
-	var children = get_parent().get_children()
+	var children = get_children()
 	last_roll = 0
 	for child in children:
 		if child.is_in_group("Roll"):
@@ -36,7 +37,7 @@ func dice_result():
 			if number == 0: res.frame = randi_range(3,5)
 			if number != 0: res.frame = randi_range(0,2)
 			last_roll += number
-			get_parent().add_child(res)
+			add_child(res)
 	# If the total result is 0, will activate the special event
 	# TODO: special event with 0 roll
 	print("Roll result: ", last_roll)
@@ -46,7 +47,7 @@ func dice_result():
 
 
 func clear_dice():
-	var children = get_parent().get_children()
+	var children = get_children()
 	for child in children:
 		if child.is_in_group("Roll"):
 			child.queue_free()

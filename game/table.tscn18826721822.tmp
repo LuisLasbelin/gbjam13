@@ -1,0 +1,113 @@
+[gd_scene load_steps=14 format=4 uid="uid://b1xuyti63vwnh"]
+
+[ext_resource type="Script" uid="uid://bc4uv4uuedrut" path="res://game/table_manager.gd" id="1_j7v63"]
+[ext_resource type="Script" uid="uid://85c4unvyi6w0" path="res://game/dice.gd" id="1_o4s0r"]
+[ext_resource type="Texture2D" uid="uid://dcm73xmmpkscv" path="res://assets/a_button.png" id="2_o4s0r"]
+[ext_resource type="Theme" uid="uid://cgifwrrcau6bt" path="res://assets/UI_gameboy.tres" id="3_j7v63"]
+[ext_resource type="Texture2D" uid="uid://f6h2v74icc4" path="res://assets/table.png" id="5_uww6b"]
+[ext_resource type="TileSet" uid="uid://dawhsyobeha7q" path="res://assets/board_tiles.tres" id="6_aicr4"]
+[ext_resource type="Script" uid="uid://bow3gcwy6g87j" path="res://game/board.gd" id="6_rim4k"]
+[ext_resource type="Texture2D" uid="uid://b8j2kjjk1mwtg" path="res://assets/pawn.png" id="7_evska"]
+[ext_resource type="Texture2D" uid="uid://b55rl1ramspor" path="res://assets/pawn_bull.png" id="8_6redj"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_wo2s7"]
+b = Vector2(174, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4s0r"]
+atlas = ExtResource("2_o4s0r")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7v63"]
+atlas = ExtResource("2_o4s0r")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uww6b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4s0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7v63")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="Table" type="Node2D"]
+script = ExtResource("1_j7v63")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(80, 72)
+texture = ExtResource("5_uww6b")
+
+[node name="Dice" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("1_o4s0r")
+
+[node name="TableCollision" type="StaticBody2D" parent="."]
+position = Vector2(-8, 60)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TableCollision"]
+shape = SubResource("SegmentShape2D_wo2s7")
+
+[node name="AButton" type="AnimatedSprite2D" parent="."]
+position = Vector2(11, 131)
+sprite_frames = SubResource("SpriteFrames_uww6b")
+autoplay = "default"
+
+[node name="Label" type="Label" parent="AButton"]
+offset_left = 12.0
+offset_top = -5.0
+offset_right = 76.0
+offset_bottom = 5.0
+theme = ExtResource("3_j7v63")
+text = "Roll"
+metadata/_edit_use_anchors_ = true
+
+[node name="Result" type="Label" parent="."]
+offset_left = 3.0
+offset_top = 5.0
+offset_right = 74.0
+offset_bottom = 18.0
+theme = ExtResource("3_j7v63")
+text = "Result"
+metadata/_edit_use_anchors_ = true
+
+[node name="CurrentTile" type="Label" parent="."]
+offset_left = 55.0
+offset_top = 114.0
+offset_right = 126.0
+offset_bottom = 137.0
+theme = ExtResource("3_j7v63")
+text = "
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="Board" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("6_rim4k")
+
+[node name="Border" type="TileMapLayer" parent="Board"]
+tile_map_data = PackedByteArray("AAABAAQAAQAAAAEAAwABAAUAAQABAAAAAAABAAYAAQAAAAEAAQACAAYAAQAAAAEAAgACAAUAAQABAAEAAAACAAQAAQAAAAEAAAADAAUAAQAAAAAAAAAEAAUAAQABAAEAAAAEAAQAAQAAAAEAAwAEAAYAAQAAAAEAAQAFAAYAAQABAAAAAwAGAAYAAQABAAAAAwAHAAYAAQAAAAEAAgAHAAUAAQABAAAAAQAHAAQAAQAAAAEAAAAGAAQAAQABAAAAAgAFAAQAAQABAAAAAgAFAAUAAQABAAEAAAAGAAUAAQABAAEAAAA=")
+tile_set = ExtResource("6_aicr4")
+
+[node name="Tiles" type="TileMapLayer" parent="Board"]
+unique_name_in_owner = true
+tile_map_data = PackedByteArray("AAAEAAYAAAACAAAAAAAEAAQAAAACAAAAAAAFAAUAAAABAAAAAAACAAUAAAABAAAAAAAGAAYAAAAAAAAAAAAGAAQAAAAAAAAAAAADAAUAAAADAAAAAAACAAQAAAACAAAAAAACAAYAAAACAAAAAAA=")
+tile_set = ExtResource("6_aicr4")
+
+[node name="Player1Pawn" type="Node2D" parent="Board"]
+position = Vector2(72, 104)
+
+[node name="Pawn" type="Sprite2D" parent="Board/Player1Pawn"]
+position = Vector2(0, -4)
+texture = ExtResource("7_evska")
+
+[node name="Player2Pawn" type="Node2D" parent="Board"]
+position = Vector2(72, 74)
+
+[node name="PawnBull" type="Sprite2D" parent="Board/Player2Pawn"]
+position = Vector2(0, -4)
+texture = ExtResource("8_6redj")
