@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=4 uid="uid://b1xuyti63vwnh"]
+[gd_scene load_steps=20 format=4 uid="uid://b1xuyti63vwnh"]
 
 [ext_resource type="Script" uid="uid://bc4uv4uuedrut" path="res://game/table_manager.gd" id="1_j7v63"]
 [ext_resource type="Script" uid="uid://85c4unvyi6w0" path="res://game/dice.gd" id="1_o4s0r"]
@@ -6,9 +6,12 @@
 [ext_resource type="Theme" uid="uid://cgifwrrcau6bt" path="res://assets/UI_gameboy.tres" id="3_j7v63"]
 [ext_resource type="Texture2D" uid="uid://f6h2v74icc4" path="res://assets/table.png" id="5_uww6b"]
 [ext_resource type="TileSet" uid="uid://dawhsyobeha7q" path="res://assets/board_tiles.tres" id="6_aicr4"]
+[ext_resource type="Texture2D" uid="uid://ccogxhfnvqkuk" path="res://assets/b_button.png" id="6_cv8mq"]
 [ext_resource type="Script" uid="uid://bow3gcwy6g87j" path="res://game/board.gd" id="6_rim4k"]
 [ext_resource type="Texture2D" uid="uid://b8j2kjjk1mwtg" path="res://assets/pawn.png" id="7_evska"]
 [ext_resource type="Texture2D" uid="uid://b55rl1ramspor" path="res://assets/pawn_bull.png" id="8_6redj"]
+[ext_resource type="Texture2D" uid="uid://celxxb6ckhgpx" path="res://assets/coin.png" id="11_16l0c"]
+[ext_resource type="AudioStream" uid="uid://tnbt7h1enf38" path="res://assets/music/accept.mp3" id="12_dhao2"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_wo2s7"]
 b = Vector2(174, 0)
@@ -35,6 +38,28 @@ animations = [{
 "speed": 4.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_16l0c"]
+atlas = ExtResource("6_cv8mq")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dhao2"]
+atlas = ExtResource("6_cv8mq")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a5m40"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_16l0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dhao2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
 [node name="Table" type="Node2D"]
 script = ExtResource("1_j7v63")
 
@@ -46,14 +71,14 @@ texture = ExtResource("5_uww6b")
 unique_name_in_owner = true
 script = ExtResource("1_o4s0r")
 
-[node name="TableCollision" type="StaticBody2D" parent="."]
+[node name="TableCollision" type="StaticBody2D" parent="Dice"]
 position = Vector2(-8, 60)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TableCollision"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dice/TableCollision"]
 shape = SubResource("SegmentShape2D_wo2s7")
 
 [node name="AButton" type="AnimatedSprite2D" parent="."]
-position = Vector2(11, 131)
+position = Vector2(108, 131)
 sprite_frames = SubResource("SpriteFrames_uww6b")
 autoplay = "default"
 
@@ -66,6 +91,25 @@ theme = ExtResource("3_j7v63")
 text = "Roll"
 metadata/_edit_use_anchors_ = true
 
+[node name="Accept" type="AudioStreamPlayer" parent="AButton"]
+stream = ExtResource("12_dhao2")
+
+[node name="BButton" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(16, 131)
+sprite_frames = SubResource("SpriteFrames_a5m40")
+autoplay = "default"
+frame_progress = 0.63986
+
+[node name="Label" type="Label" parent="BButton"]
+offset_left = 12.0
+offset_top = -5.0
+offset_right = 76.0
+offset_bottom = 5.0
+theme = ExtResource("3_j7v63")
+text = "Menu"
+metadata/_edit_use_anchors_ = true
+
 [node name="Result" type="Label" parent="."]
 offset_left = 3.0
 offset_top = 5.0
@@ -76,9 +120,9 @@ text = "Result"
 metadata/_edit_use_anchors_ = true
 
 [node name="CurrentTile" type="Label" parent="."]
-offset_left = 55.0
+offset_left = 64.0
 offset_top = 114.0
-offset_right = 126.0
+offset_right = 135.0
 offset_bottom = 137.0
 theme = ExtResource("3_j7v63")
 text = "
@@ -111,3 +155,15 @@ position = Vector2(72, 74)
 [node name="PawnBull" type="Sprite2D" parent="Board/Player2Pawn"]
 position = Vector2(0, -4)
 texture = ExtResource("8_6redj")
+
+[node name="Coin" type="Sprite2D" parent="."]
+position = Vector2(7, 22)
+texture = ExtResource("11_16l0c")
+
+[node name="Label" type="Label" parent="Coin"]
+offset_left = 6.0
+offset_top = -5.0
+offset_right = 46.0
+offset_bottom = 18.0
+theme = ExtResource("3_j7v63")
+text = "0"

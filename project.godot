@@ -11,9 +11,11 @@ config_version=5
 [application]
 
 config/name="GBJam13"
+config/version="0.1"
+config/tags=PackedStringArray("2d", "gamejam")
 run/main_scene="uid://b1xuyti63vwnh"
 config/features=PackedStringArray("4.4", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://b8j2kjjk1mwtg"
 
 [display]
 
@@ -63,5 +65,7 @@ Right={
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=true
+textures/default_filters/anisotropic_filtering_level=0
 2d/snap/snap_2d_transforms_to_pixel=true
 2d/snap/snap_2d_vertices_to_pixel=true

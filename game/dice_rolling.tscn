@@ -1,6 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://dqcn2jwy72yh3"]
+[gd_scene load_steps=9 format=3 uid="uid://dqcn2jwy72yh3"]
 
 [ext_resource type="Texture2D" uid="uid://byq8ll2yewesf" path="res://assets/dice_roll.png" id="1_j0xc5"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j0xc5"]
+bounce = 0.5
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wo2s7"]
 atlas = ExtResource("1_j0xc5")
@@ -42,6 +45,7 @@ animations = [{
 radius = 6.0
 
 [node name="DiceRB" type="RigidBody2D" groups=["Roll"]]
+physics_material_override = SubResource("PhysicsMaterial_j0xc5")
 
 [node name="DiceRolling" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_aicr4")
