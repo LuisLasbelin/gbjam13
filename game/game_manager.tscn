@@ -1,0 +1,75 @@
+[gd_scene load_steps=10 format=3 uid="uid://b0gqol1kxblfi"]
+
+[ext_resource type="Script" uid="uid://d4j3jrlosdh3k" path="res://game/start_screen.gd" id="1_5ghhe"]
+[ext_resource type="Shader" uid="uid://1ru3x06a8kd3" path="res://assets/shader/start_screen_transition.gdshader" id="1_ratsn"]
+[ext_resource type="Texture2D" uid="uid://m38m4jahvc18" path="res://assets/splash_art.png" id="1_u4isy"]
+
+[sub_resource type="Gradient" id="Gradient_ratsn"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5ghhe"]
+gradient = SubResource("Gradient_ratsn")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5ghhe"]
+shader = ExtResource("1_ratsn")
+shader_parameter/fade = 0
+shader_parameter/tiling = 16
+
+[sub_resource type="Animation" id="Animation_fp1wv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_5ghhe"]
+resource_name = "start screen"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.3, 1.6, 1.9, 2.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [4, 4, 3, 2, 1, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wimwi"]
+_data = {
+&"RESET": SubResource("Animation_fp1wv"),
+&"start screen": SubResource("Animation_5ghhe")
+}
+
+[node name="GameManager" type="Node"]
+
+[node name="StartScreen" type="Node2D" parent="."]
+script = ExtResource("1_5ghhe")
+
+[node name="BlackScreen" type="TextureRect" parent="StartScreen"]
+offset_right = 160.0
+offset_bottom = 144.0
+texture = SubResource("GradientTexture1D_5ghhe")
+expand_mode = 1
+
+[node name="SplashArt" type="Sprite2D" parent="StartScreen"]
+material = SubResource("ShaderMaterial_5ghhe")
+position = Vector2(80, 72)
+texture = ExtResource("1_u4isy")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="StartScreen"]
+libraries = {
+&"": SubResource("AnimationLibrary_wimwi")
+}
+autoplay = "start screen"

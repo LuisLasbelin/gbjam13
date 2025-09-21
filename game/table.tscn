@@ -2,66 +2,78 @@
 
 [ext_resource type="Script" uid="uid://bc4uv4uuedrut" path="res://game/table_manager.gd" id="1_j7v63"]
 [ext_resource type="Script" uid="uid://85c4unvyi6w0" path="res://game/dice.gd" id="1_o4s0r"]
-[ext_resource type="Texture2D" uid="uid://dcm73xmmpkscv" path="res://assets/a_button.png" id="2_o4s0r"]
+[ext_resource type="AudioStream" uid="uid://bymeym6ouycbi" path="res://assets/music/select.mp3" id="2_levkb"]
 [ext_resource type="Theme" uid="uid://cgifwrrcau6bt" path="res://assets/UI_gameboy.tres" id="3_j7v63"]
 [ext_resource type="Texture2D" uid="uid://f6h2v74icc4" path="res://assets/table.png" id="5_uww6b"]
 [ext_resource type="TileSet" uid="uid://dawhsyobeha7q" path="res://assets/board_tiles.tres" id="6_aicr4"]
-[ext_resource type="Texture2D" uid="uid://ccogxhfnvqkuk" path="res://assets/b_button.png" id="6_cv8mq"]
 [ext_resource type="Script" uid="uid://bow3gcwy6g87j" path="res://game/board.gd" id="6_rim4k"]
 [ext_resource type="Texture2D" uid="uid://b8j2kjjk1mwtg" path="res://assets/pawn.png" id="7_evska"]
 [ext_resource type="Texture2D" uid="uid://b55rl1ramspor" path="res://assets/pawn_bull.png" id="8_6redj"]
 [ext_resource type="Texture2D" uid="uid://celxxb6ckhgpx" path="res://assets/coin.png" id="11_16l0c"]
-[ext_resource type="AudioStream" uid="uid://tnbt7h1enf38" path="res://assets/music/accept.mp3" id="12_dhao2"]
+[ext_resource type="Texture2D" uid="uid://mlatdpllth5n" path="res://assets/menu-background.png" id="13_a5m40"]
+[ext_resource type="AudioStream" uid="uid://bnv2a7615rcwp" path="res://assets/music/move.wav" id="13_fub3a"]
+[ext_resource type="AudioStream" uid="uid://cyliiwcn5gacd" path="res://assets/music/hit.wav" id="14_epm12"]
+[ext_resource type="Texture2D" uid="uid://bwsublykrsy0x" path="res://assets/arrow.png" id="14_nrrwq"]
+[ext_resource type="Texture2D" uid="uid://cenwx460klkl1" path="res://assets/low_text_block.png" id="18_1vble"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_wo2s7"]
 b = Vector2(174, 0)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_o4s0r"]
-atlas = ExtResource("2_o4s0r")
-region = Rect2(0, 0, 16, 16)
+[sub_resource type="Animation" id="Animation_a5m40"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-160.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-160, 0)]
+}
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_j7v63"]
-atlas = ExtResource("2_o4s0r")
-region = Rect2(16, 0, 16, 16)
+[sub_resource type="Animation" id="Animation_dhao2"]
+resource_name = "Show_menu"
+length = 0.567
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.466667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-160, 0), Vector2(0, 0)]
+}
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_uww6b"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_o4s0r")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j7v63")
-}],
-"loop": true,
-"name": &"default",
-"speed": 4.0
-}]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_16l0c"]
-atlas = ExtResource("6_cv8mq")
-region = Rect2(0, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dhao2"]
-atlas = ExtResource("6_cv8mq")
-region = Rect2(16, 0, 16, 16)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_a5m40"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_16l0c")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dhao2")
-}],
-"loop": true,
-"name": &"default",
-"speed": 4.0
-}]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nrrwq"]
+_data = {
+&"RESET": SubResource("Animation_a5m40"),
+&"Show_menu": SubResource("Animation_dhao2")
+}
 
 [node name="Table" type="Node2D"]
 script = ExtResource("1_j7v63")
+
+[node name="ArrowsSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_levkb")
+bus = &"SFX"
 
 [node name="Background" type="Sprite2D" parent="."]
 position = Vector2(80, 72)
@@ -69,6 +81,7 @@ texture = ExtResource("5_uww6b")
 
 [node name="Dice" type="Node2D" parent="."]
 unique_name_in_owner = true
+position = Vector2(0, -13)
 script = ExtResource("1_o4s0r")
 
 [node name="TableCollision" type="StaticBody2D" parent="Dice"]
@@ -76,39 +89,6 @@ position = Vector2(-8, 60)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Dice/TableCollision"]
 shape = SubResource("SegmentShape2D_wo2s7")
-
-[node name="AButton" type="AnimatedSprite2D" parent="."]
-position = Vector2(108, 131)
-sprite_frames = SubResource("SpriteFrames_uww6b")
-autoplay = "default"
-
-[node name="Label" type="Label" parent="AButton"]
-offset_left = 12.0
-offset_top = -5.0
-offset_right = 76.0
-offset_bottom = 5.0
-theme = ExtResource("3_j7v63")
-text = "Roll"
-metadata/_edit_use_anchors_ = true
-
-[node name="Accept" type="AudioStreamPlayer" parent="AButton"]
-stream = ExtResource("12_dhao2")
-
-[node name="BButton" type="AnimatedSprite2D" parent="."]
-visible = false
-position = Vector2(16, 131)
-sprite_frames = SubResource("SpriteFrames_a5m40")
-autoplay = "default"
-frame_progress = 0.63986
-
-[node name="Label" type="Label" parent="BButton"]
-offset_left = 12.0
-offset_top = -5.0
-offset_right = 76.0
-offset_bottom = 5.0
-theme = ExtResource("3_j7v63")
-text = "Menu"
-metadata/_edit_use_anchors_ = true
 
 [node name="Result" type="Label" parent="."]
 offset_left = 3.0
@@ -131,6 +111,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Board" type="Node2D" parent="."]
 unique_name_in_owner = true
+position = Vector2(0, -15)
 script = ExtResource("6_rim4k")
 
 [node name="Border" type="TileMapLayer" parent="Board"]
@@ -156,6 +137,12 @@ position = Vector2(72, 74)
 position = Vector2(0, -4)
 texture = ExtResource("8_6redj")
 
+[node name="Move" type="AudioStreamPlayer" parent="Board"]
+stream = ExtResource("13_fub3a")
+
+[node name="Hit" type="AudioStreamPlayer" parent="Board"]
+stream = ExtResource("14_epm12")
+
 [node name="Coin" type="Sprite2D" parent="."]
 position = Vector2(7, 22)
 texture = ExtResource("11_16l0c")
@@ -167,3 +154,94 @@ offset_right = 46.0
 offset_bottom = 18.0
 theme = ExtResource("3_j7v63")
 text = "0"
+
+[node name="Menu" type="Node2D" parent="."]
+position = Vector2(-160, 0)
+
+[node name="Background" type="Sprite2D" parent="Menu"]
+position = Vector2(80, 72)
+texture = ExtResource("13_a5m40")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Menu"]
+libraries = {
+&"": SubResource("AnimationLibrary_nrrwq")
+}
+
+[node name="MenuSelect" type="VFlowContainer" parent="Menu"]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 64.0
+offset_bottom = 56.0
+
+[node name="LBoons" type="Label" parent="Menu/MenuSelect"]
+layout_mode = 2
+theme = ExtResource("3_j7v63")
+text = "Boons"
+
+[node name="Selected" type="Sprite2D" parent="Menu/MenuSelect/LBoons"]
+position = Vector2(-6, 5)
+texture = ExtResource("14_nrrwq")
+
+[node name="LShop" type="Label" parent="Menu/MenuSelect"]
+layout_mode = 2
+theme = ExtResource("3_j7v63")
+text = "Shop"
+
+[node name="Selected" type="Sprite2D" parent="Menu/MenuSelect/LShop"]
+visible = false
+position = Vector2(-6, 5)
+texture = ExtResource("14_nrrwq")
+
+[node name="BoardMenu" type="Node2D" parent="."]
+position = Vector2(80, 112)
+
+[node name="LowTextBlock" type="Sprite2D" parent="BoardMenu"]
+texture = ExtResource("18_1vble")
+
+[node name="MenuSelect" type="VFlowContainer" parent="BoardMenu"]
+offset_left = -63.0
+offset_top = -10.0
+offset_right = -23.0
+offset_bottom = 30.0
+
+[node name="LMove" type="Label" parent="BoardMenu/MenuSelect"]
+layout_mode = 2
+theme = ExtResource("3_j7v63")
+text = "Move"
+
+[node name="Selected" type="Sprite2D" parent="BoardMenu/MenuSelect/LMove"]
+position = Vector2(-6, 5)
+texture = ExtResource("14_nrrwq")
+
+[node name="LMove2" type="Label" parent="BoardMenu/MenuSelect"]
+layout_mode = 2
+theme = ExtResource("3_j7v63")
+text = "Roll"
+
+[node name="Selected" type="Sprite2D" parent="BoardMenu/MenuSelect/LMove2"]
+position = Vector2(-6, 5)
+texture = ExtResource("14_nrrwq")
+
+[node name="LBuy" type="Label" parent="BoardMenu/MenuSelect"]
+layout_mode = 2
+theme = ExtResource("3_j7v63")
+text = "Buy"
+
+[node name="Selected" type="Sprite2D" parent="BoardMenu/MenuSelect/LBuy"]
+visible = false
+position = Vector2(-6, 5)
+texture = ExtResource("14_nrrwq")
+
+[node name="ContextMenu" type="NinePatchRect" parent="BoardMenu"]
+offset_left = -27.0
+offset_top = -15.0
+offset_right = 80.0
+offset_bottom = 32.0
+texture = ExtResource("18_1vble")
+region_rect = Rect2(0, 17, 160, 47)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1

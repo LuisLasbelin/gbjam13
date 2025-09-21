@@ -79,9 +79,11 @@ func advance_pawn(pawn_id : int):
 	if pawn_id == 1:
 		pawn1_tile += 1
 		pawn1.position = route1[pawn1_tile]
+		$Move.play()
 		return get_tile_data(route1[pawn1_tile])
 	if pawn_id == 2:
 		pawn2_tile += 1
 		pawn2.position = route2[pawn2_tile]
+		$Move.play()
 		return get_tile_data(route2[pawn2_tile])
 	return false
