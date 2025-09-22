@@ -3,11 +3,13 @@ extends Node2D
 
 @onready var dice_rolling_scene : PackedScene = preload("res://game/dice_rolling.tscn")
 @onready var dice_result_scene : PackedScene = preload("res://game/dice_result.tscn")
+@onready var marker1 = $"1"
+@onready var marker2 = $"2"
 var rolling : bool = false
 var last_roll : int = 0
 
 
-func roll(dice : int = 3):
+func roll(caller, dice : int = 3):
 	if rolling: return
 	clear_dice()
 	print("Start rolling ", str(dice), " dice.")
@@ -16,15 +18,16 @@ func roll(dice : int = 3):
 	last_roll = -1
 	for d in range(dice):
 		var drs = dice_rolling_scene.instantiate()
-		drs.position = Vector2(randi_range(0, 55), -16)
+		drs.position = Vector2(randi_range(marker1.position.x, marker2.position.x), marker1.position.y)
 		drs.linear_velocity = Vector2(randi_range(32,64), 0)
 		drs.gravity_scale = 0.25
 		add_child(drs)
 		dice_array.append(drs)
-	get_tree().create_timer(2.25).timeout.connect(dice_result)
+	await get_tree().create_timer(2).timeout
+	dice_result(caller)
 
 
-func dice_result():
+func dice_result(caller):
 	var children = get_children()
 	last_roll = 0
 	for child in children:
@@ -43,7 +46,7 @@ func dice_result():
 	print("Roll result: ", last_roll)
 	# Reset the rolling system and call the roll_finished on manager
 	rolling = false
-	get_parent().roll_finished(last_roll)
+	caller.roll_finished(last_roll)
 
 
 func clear_dice():

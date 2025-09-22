@@ -1,19 +1,14 @@
-[gd_scene load_steps=10 format=3 uid="uid://b0gqol1kxblfi"]
+[gd_scene load_steps=40 format=3 uid="uid://b0gqol1kxblfi"]
 
 [ext_resource type="Script" uid="uid://d4j3jrlosdh3k" path="res://game/start_screen.gd" id="1_5ghhe"]
 [ext_resource type="Shader" uid="uid://1ru3x06a8kd3" path="res://assets/shader/start_screen_transition.gdshader" id="1_ratsn"]
 [ext_resource type="Texture2D" uid="uid://m38m4jahvc18" path="res://assets/splash_art.png" id="1_u4isy"]
-
-[sub_resource type="Gradient" id="Gradient_ratsn"]
-colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_5ghhe"]
-gradient = SubResource("Gradient_ratsn")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5ghhe"]
-shader = ExtResource("1_ratsn")
-shader_parameter/fade = 0
-shader_parameter/tiling = 16
+[ext_resource type="Script" uid="uid://iw44tyct8qtw" path="res://game/start_menu.gd" id="4_c11ku"]
+[ext_resource type="Texture2D" uid="uid://cenwx460klkl1" path="res://assets/low_text_block.png" id="4_fp1wv"]
+[ext_resource type="Theme" uid="uid://cgifwrrcau6bt" path="res://assets/UI_gameboy.tres" id="5_q0adu"]
+[ext_resource type="Texture2D" uid="uid://bwsublykrsy0x" path="res://assets/arrow.png" id="6_c11ku"]
+[ext_resource type="Texture2D" uid="uid://f6h2v74icc4" path="res://assets/table.png" id="8_5a6r1"]
+[ext_resource type="Texture2D" uid="uid://dpdclqvsb52l3" path="res://assets/anim_intro.png" id="9_5wfij"]
 
 [sub_resource type="Animation" id="Animation_fp1wv"]
 length = 0.001
@@ -29,10 +24,22 @@ tracks/0/keys = {
 "update": 1,
 "values": [0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../StartMenu:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_5ghhe"]
 resource_name = "start screen"
-length = 3.0
+length = 4.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -40,10 +47,22 @@ tracks/0/path = NodePath(".:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1, 1.3, 1.6, 1.9, 2.2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 1, 1.3, 1.6, 1.9, 2.2, 2.83333, 3.06333, 3.33333, 3.59333, 3.86333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [4, 4, 3, 2, 1, 0]
+"values": [4, 4, 3, 2, 1, 0, 0, 1, 2, 3, 4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../StartMenu:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.96667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wimwi"]
@@ -52,7 +71,197 @@ _data = {
 &"start screen": SubResource("Animation_5ghhe")
 }
 
+[sub_resource type="Gradient" id="Gradient_ratsn"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5ghhe"]
+gradient = SubResource("Gradient_ratsn")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5ghhe"]
+shader = ExtResource("1_ratsn")
+shader_parameter/fade = 0
+shader_parameter/tiling = 16
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85qha"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(0, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dprss"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(160, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lcamf"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(320, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_feh72"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(480, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_53gdv"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(640, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_77vnv"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(800, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ra1o"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(960, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pr2qf"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(1120, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ouuen"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(1280, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1i2cx"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(1440, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5aekg"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(1600, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nk75e"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(1760, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hso7w"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(1920, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jy2g"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(2080, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yabnr"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(2240, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dmpyk"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(2400, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tia6b"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(2560, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hju4i"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(2720, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37hmw"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(2880, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0aiq8"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(3040, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ro1fv"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(3200, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8s3o"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(3360, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v5wrn"]
+atlas = ExtResource("9_5wfij")
+region = Rect2(3520, 0, 160, 144)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m4h58"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85qha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dprss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lcamf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_feh72")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_53gdv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_77vnv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ra1o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pr2qf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ouuen")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1i2cx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5aekg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nk75e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hso7w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8jy2g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yabnr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dmpyk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tia6b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hju4i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37hmw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0aiq8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ro1fv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r8s3o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v5wrn")
+}],
+"loop": false,
+"name": &"default",
+"speed": 15.0
+}]
+
 [node name="GameManager" type="Node"]
+
+[node name="Table" type="Sprite2D" parent="."]
+position = Vector2(80, 72)
+texture = ExtResource("8_5a6r1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../StartScreen")
+libraries = {
+&"": SubResource("AnimationLibrary_wimwi")
+}
 
 [node name="StartScreen" type="Node2D" parent="."]
 script = ExtResource("1_5ghhe")
@@ -68,8 +277,51 @@ material = SubResource("ShaderMaterial_5ghhe")
 position = Vector2(80, 72)
 texture = ExtResource("1_u4isy")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="StartScreen"]
-libraries = {
-&"": SubResource("AnimationLibrary_wimwi")
-}
-autoplay = "start screen"
+[node name="StartMenu" type="Node2D" parent="."]
+visible = false
+script = ExtResource("4_c11ku")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="StartMenu"]
+offset_left = 40.0
+offset_top = 80.0
+offset_right = 120.0
+offset_bottom = 120.0
+texture = ExtResource("4_fp1wv")
+region_rect = Rect2(0, 17, 160, 47)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="MenuSelect" type="VFlowContainer" parent="StartMenu/NinePatchRect"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 8.0
+offset_right = 64.0
+offset_bottom = 48.0
+
+[node name="Roll" type="Label" parent="StartMenu/NinePatchRect/MenuSelect"]
+layout_mode = 2
+theme = ExtResource("5_q0adu")
+text = "Play"
+
+[node name="Selected" type="Sprite2D" parent="StartMenu/NinePatchRect/MenuSelect/Roll"]
+position = Vector2(-6, 5)
+texture = ExtResource("6_c11ku")
+
+[node name="Move" type="Label" parent="StartMenu/NinePatchRect/MenuSelect"]
+visible = false
+layout_mode = 2
+theme = ExtResource("5_q0adu")
+text = "Settings"
+
+[node name="Selected" type="Sprite2D" parent="StartMenu/NinePatchRect/MenuSelect/Move"]
+position = Vector2(-6, 5)
+texture = ExtResource("6_c11ku")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(80, 72)
+sprite_frames = SubResource("SpriteFrames_m4h58")
+autoplay = "default"
